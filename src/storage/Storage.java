@@ -239,12 +239,13 @@ public class Storage {
         result.append("Directory\nSlot\tName\tFirst\n");
         for (int i = 0; i < NUM_FILES; i++) {
             result.append(i).append('\t');
-            result.append(names[i] == null ? "(empty)" : display(names[i]));
+            result.append(names[i] == null ? "empty" : display(names[i]));
             result.append('\t').append(first[i]).append('\n');
         }
         result.append("Blocks\nBlock\tData\tNext\tUsed\n");
         for (int b = 0; b < NUM_BLOCKS; b++) {
-            result.append(b).append('\t').append(display(data[b])).append('\t');
+            result.append(b).append('\t');
+            result.append(data[b].isEmpty() ? "empty" : display(data[b])).append('\t');
             result.append(next[b]).append('\t').append(used[b]).append('\n');
         }
         result.append("freeBlocks(): ").append(freeBlocks()).append('\n');

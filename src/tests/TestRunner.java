@@ -105,8 +105,8 @@ public class TestRunner {
         check("first-fit create second file", store.create("second", "keep") == Status.OK);
         check("first-fit delete first file", store.delete("first") == Status.OK);
         String afterDelete = store.dump();
-        check("deleted block zero cleared", afterDelete.contains("0\t\t-1\tfalse\n"));
-        check("deleted block one cleared", afterDelete.contains("1\t\t-1\tfalse\n"));
+        check("deleted block zero cleared", afterDelete.contains("0\tempty\t-1\tfalse\n"));
+        check("deleted block one cleared", afterDelete.contains("1\tempty\t-1\tfalse\n"));
         check("first-fit create replacement", store.create("replacement", "abcdefghi") == Status.OK);
         String afterCreate = store.dump();
         check("replacement reuses directory slot zero",
@@ -115,6 +115,15 @@ public class TestRunner {
         check("replacement reuses block one", afterCreate.contains("1\ti\t-1\ttrue\n"));
         check("other file remains intact", "keep".equals(store.read("second")));
         check("first-fit invariants", store.checkInvariants());
+    }
+
+    private static void testDump() {
+        Storage store = new Storage();
+        check("dump test file created", store.create("a.txt", "Hello World") == Status.OK);
+        String firstDump = store.dump();
+        String secondDump = store.dump();
+        check("dump contains file data", firstDump.contains("Hello Wo"));
+        check("dump is unchanged when called twice", firstDump.equals(secondDump));
     }
 
     private static void testFullBank() {
@@ -148,6 +157,7 @@ public class TestRunner {
         testReadAndDelete();
         testFailures();
         testFirstFit();
+        testDump();
         testFullBank();
         testMixedSequence();
         if (failures != 0) {
