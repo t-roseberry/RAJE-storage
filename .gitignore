@@ -2,3 +2,4 @@ out/
 *.class
 .vscode/
 .vs/
+sources.txt
